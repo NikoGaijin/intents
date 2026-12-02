@@ -6,3 +6,7 @@ responses:
       brightness_area: "განათების დონე {{ slots.area }}ში დავაყენე {{ slots.brightness }}ზე"
       color: "{{ slots.name }}ის ფერი დავაყენე {{ slots.color }}ზე"
       color_area: "{{ slots.area }}ს ფერი დავაყენე {{ slots.color }}ზე"
+      brightness_value: "{% set n = slots.name | string %}{{ n }}{{ ' განათება' if n.endswith('ის') else '' }} დავაყენე {% set v = slots.brightness | string %}{{ v[:-1] if v.endswith('ი') else v }} პროცენტზე"
+      brightness_value_area: "{% set a = slots.area | string %}{% if a.endswith('ში') %}განათება {{ a }}{% elif a.endswith('ს') %}{{ a }} განათება{% else %}განათება {{ a[:-1] if a.endswith('ი') else a }}ში{% endif %} დავაყენე {% set v = slots.brightness | string %}{{ v[:-1] if v.endswith('ი') else v }} პროცენტზე"
+      brightness_level: "{% set n = slots.name | string %}{{ n }}{{ ' განათება' if n.endswith('ის') else '' }} დავაყენე {{ slots.brightness }}"
+      brightness_level_area: "{% set a = slots.area | string %}{% if a.endswith('ში') %}განათება {{ a }}{% elif a.endswith('ს') %}{{ a }} განათება{% else %}განათება {{ a[:-1] if a.endswith('ი') else a }}ში{% endif %} დავაყენე {{ slots.brightness }}"

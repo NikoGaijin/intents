@@ -6,3 +6,4 @@ expansion_rules:
   light_off: "(ჩააქრე|დააბნელე)"
   open: "(გააღე|გახსენი)"
   close: "(დახურე|დაკეტე)"
+  numeric_value_set: "(დააყენე|შეცვალე|ჩართე)"

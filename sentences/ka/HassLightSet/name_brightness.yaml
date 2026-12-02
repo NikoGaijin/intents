@@ -1,0 +1,32 @@
+---
+# HassLightSet - name_brightness
+# example: დააყენე საძინებლის ლამპა 50 პროცენტზე
+# slots: {name}, {brightness}
+# A slot cannot be declined (ლამპა -> ლამპის): the plain forms use the nominative,
+# the "სიკაშკაშე" forms match a genitive alias of the device (e.g. "საძინებლის ლამპის").
+
+language: "ka"
+data:
+  - sentences:
+      - "[<numeric_value_set>] {name} {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე)"
+      - "{name} {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე) <numeric_value_set>"
+      - "[<numeric_value_set>] {name} {number_short:brightness}( პროცენტზე|ზე)"
+      - "{name} {number_short:brightness}( პროცენტზე|ზე) <numeric_value_set>"
+      - "{name} {brightness} პროცენტი"
+      - "{name} {number_short:brightness} პროცენტი"
+      - "[<numeric_value_set>] {name} (სიკაშკაშე|განათება) {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე)"
+      - "{name} (სიკაშკაშე|განათება) {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე) <numeric_value_set>"
+      - "[<numeric_value_set>] {name} (სიკაშკაშე|განათება) {number_short:brightness}( პროცენტზე|ზე)"
+      - "{name} (სიკაშკაშე|განათება) {number_short:brightness}( პროცენტზე|ზე) <numeric_value_set>"
+    example: "დააყენე საძინებლის ლამპა 50 პროცენტზე"
+    name_domains:
+      - "light"
+    response: "brightness_value"
+  - sentences:
+      - "[(<numeric_value_set>|<light_on>)] {name} {brightness_level:brightness}"
+      - "{name} {brightness_level:brightness} (<numeric_value_set>|<light_on>)"
+      - "[<numeric_value_set>] {name} (სიკაშკაშე|განათება) {brightness_level:brightness}"
+    example: "დააყენე საძინებლის ლამპა მაქსიმუმზე"
+    name_domains:
+      - "light"
+    response: "brightness_level"

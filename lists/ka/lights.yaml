@@ -1,0 +1,8 @@
+language: ka
+lists:
+  brightness_level:
+    values:
+      - in: (მაქსიმუმზე|ბოლომდე|სრულად)
+        out: 100
+      - in: მინიმუმზე
+        out: 1

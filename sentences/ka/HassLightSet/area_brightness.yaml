@@ -1,0 +1,23 @@
+---
+# HassLightSet - area_brightness
+# example: დააყენე განათება სამზარეულოში 50 პროცენტზე
+# slots: {area}, {brightness}
+
+language: "ka"
+data:
+  - sentences:
+      - "[<numeric_value_set>] (სიკაშკაშე|<light>) {area}[ში] {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე)"
+      - "[<numeric_value_set>] {area}[ში|ს] (სიკაშკაშე|<light>) {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე)"
+      - "{area}[ში|ს] (სიკაშკაშე|<light>) {brightness}( პროცენტზე|[ ]%[[-]ზე]|[ |-]ზე) <numeric_value_set>"
+      - "[<numeric_value_set>] (სიკაშკაშე|<light>) {area}[ში] {number_short:brightness}( პროცენტზე|ზე)"
+      - "[<numeric_value_set>] {area}[ში|ს] (სიკაშკაშე|<light>) {number_short:brightness}( პროცენტზე|ზე)"
+      - "{area}[ში|ს] (სიკაშკაშე|<light>) {number_short:brightness}( პროცენტზე|ზე) <numeric_value_set>"
+    example: "დააყენე განათება სამზარეულოში 50 პროცენტზე"
+    inferred_domain: "light"
+    response: "brightness_value_area"
+  - sentences:
+      - "[(<numeric_value_set>|<light_on>)] {area}[ში|ს] (სიკაშკაშე|<light>) {brightness_level:brightness}"
+      - "[(<numeric_value_set>|<light_on>)] (სიკაშკაშე|<light>) {area}[ში] {brightness_level:brightness}"
+    example: "ჩართე სამზარეულოში განათება სრულად"
+    inferred_domain: "light"
+    response: "brightness_level_area"
